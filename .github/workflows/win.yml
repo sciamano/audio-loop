@@ -25,22 +25,21 @@ jobs:
         echo $GITHUB_JOB
         echo ${{ vars.JOB_NAME }}
         pip3 install aqtinstall
-#    - name: install build tools
-#      run: |
-#        O_DIR=$HOME/Qt
-#        echo "O_DIR=$O_DIR" >>$GITHUB_ENV
-#        #
-#        aqt list-tool windows desktop
-#        aqt install-tool windows desktop tools_cmake -O $O_DIR
-#        CMake_BIN=$O_DIR/Tools/CMake_64/bin
-#        echo "CMake_BIN=$CMake_BIN" >>$GITHUB_ENV
-#        #
-#        aqt install-tool windows desktop tools_ninja -O $O_DIR
-#        Ninja_BIN=$O_DIR/Tools/Ninja
-#        echo "Ninja_BIN=$Ninja_BIN" >>$GITHUB_ENV
-    - name: install Qt
+    - name: install build tools
       run: |
         O_DIR=$HOME/Qt
+        echo "O_DIR=$O_DIR" >>$GITHUB_ENV
+        #
+        aqt list-tool windows desktop
+        aqt install-tool windows desktop tools_cmake -O $O_DIR
+        CMake_BIN=$O_DIR/Tools/CMake_64/bin
+        echo "CMake_BIN=$CMake_BIN" >>$GITHUB_ENV
+        #
+        aqt install-tool windows desktop tools_ninja -O $O_DIR
+        Ninja_BIN=$O_DIR/Tools/Ninja
+        echo "Ninja_BIN=$Ninja_BIN" >>$GITHUB_ENV
+    - name: install Qt
+      run: |
         aqt list-qt windows desktop
         aqt list-qt windows desktop --arch latest
         aqt install-qt windows desktop ${{ matrix.qt-version }} ${{ matrix.qt-arch }} -m qtmultimedia -O $O_DIR
@@ -58,14 +57,14 @@ jobs:
         echo "Qt6_BINDIR=$Qt6_BINDIR" >>$GITHUB_ENV
         echo "QT_PLUGIN_PATH=$QT_PLUGIN_PATH" >>$GITHUB_ENV
         echo "QML2_IMPORT_PATH=$QML2_IMPORT_PATH" >>$GITHUB_ENV
-#    - name: install MinGW
-#      run: |
-#        aqt install-tool windows desktop tools_mingw1310 -O $O_DIR
-#        MinGW_BIN=$O_DIR/Tools/mingw1310_64/bin
-#        echo "MinGW_BIN=$MinGW_BIN" >>$GITHUB_ENV
+    - name: install MinGW
+      run: |
+        aqt install-tool windows desktop tools_mingw1310 -O $O_DIR
+        MinGW_BIN=$O_DIR/Tools/mingw1310_64/bin
+        echo "MinGW_BIN=$MinGW_BIN" >>$GITHUB_ENV
     - name: configure
       run: |
-#        PATH=$MinGW_BIN:$CMake_BIN:$Ninja_BIN:$PATH
+        PATH=$MinGW_BIN:$CMake_BIN:$Ninja_BIN:$PATH
         BUILD_DIR=build
         echo "BUILD_DIR=$BUILD_DIR" >>$GITHUB_ENV
         cmake -DCMAKE_PREFIX_PATH=$Qt6_DIR -DCMAKE_BUILD_TYPE=${{ matrix.build-type }} -GNinja -B $BUILD_DIR -DUSE_DEPLOY=ON
