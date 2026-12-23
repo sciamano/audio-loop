@@ -64,7 +64,6 @@ jobs:
         echo "MinGW_BIN=$MinGW_BIN" >>$GITHUB_ENV
     - name: configure
       run: |
-        PATH=$MinGW_BIN:$CMake_BIN:$Ninja_BIN:$PATH
         BUILD_DIR=build
         echo "BUILD_DIR=$BUILD_DIR" >>$GITHUB_ENV
         cmake -DCMAKE_PREFIX_PATH=$Qt6_DIR -DCMAKE_BUILD_TYPE=${{ matrix.build-type }} -GNinja -B $BUILD_DIR -DUSE_DEPLOY=ON
