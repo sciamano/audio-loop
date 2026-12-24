@@ -7,12 +7,7 @@ jobs:
     runs-on: windows-latest
     env:
       BUILD_DIR: build
-    strategy:
-      fail-fast: false
-      matrix:
-        qt-version: ['6.8.3']
-        qt-arch: [win64_llvm_mingw]
-        build-type: [Release]
+      BUILD_TYPE: Release
     steps:
     - name: checkout
       uses: actions/checkout@v7
@@ -20,15 +15,19 @@ jobs:
       uses: jurplel/install-qt-action@v4
       with:
           arch: win64_msvc2022_64
-          version: 6.8.3
+          version: 6.12.1
           modules: 'qtmultimedia'
           cache: true
     - name: build dir
-      run: mkdir build
+      run: mkdir ${{ env.BUILD_DIR }}
     - name: configure
-      shell: bash
-      working-directory: build
-      run: cmake -DCMAKE_BUILD_TYPE=${{ matrix.build-type }} -DUSE_DEPLOY=ON ..
+      working-directory: ${{ env.BUILD_DIR }}
+      run: cmake -DCMAKE_BUILD_TYPE=${{ env.BUILD_TYPE }} -DUSE_DEPLOY=ON ..
     - name: build
-      working-directory: build
+      working-directory: ${{ env.BUILD_DIR }}
       run: cmake --build . --target package
+    - name: upload artefacts
+      uses: actions/upload-artifact@v7
+      with:
+        name: win
+        path: ${{ env.BUILD_DIR }}/audio-loop-*
