@@ -1,4 +1,4 @@
-name: win
+name: win64_llvm_mingw
 
 on: [push, pull_request]
 
