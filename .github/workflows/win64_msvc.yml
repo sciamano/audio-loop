@@ -15,7 +15,7 @@ jobs:
       uses: jurplel/install-qt-action@v4
       with:
           arch: win64_msvc2022_64
-          version: 6.12.1
+          version: 6.8.3
           modules: 'qtmultimedia'
           cache: true
     - name: build dir
