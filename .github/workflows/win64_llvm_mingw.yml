@@ -15,8 +15,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        qt-version: ['6']
-        qt-arch: [win64_mingw]
+        qt-version: ['6.8.3']
+        qt-arch: [win64_llvm_mingw]
         build-type: [Release]
     steps:
     - uses: actions/checkout@v4
@@ -31,13 +31,13 @@ jobs:
         echo "O_DIR=$O_DIR" >>$GITHUB_ENV
         #
         aqt list-tool windows desktop
-        aqt install-tool windows desktop tools_cmake -O $O_DIR
-        CMake_BIN=$O_DIR/Tools/CMake_64/bin
-        echo "CMake_BIN=$CMake_BIN" >>$GITHUB_ENV
+        #aqt install-tool windows desktop tools_cmake -O $O_DIR
+        #CMake_BIN=$O_DIR/Tools/CMake_64/bin
+        #echo "CMake_BIN=$CMake_BIN" >>$GITHUB_ENV
         #
-        aqt install-tool windows desktop tools_ninja -O $O_DIR
-        Ninja_BIN=$O_DIR/Tools/Ninja
-        echo "Ninja_BIN=$Ninja_BIN" >>$GITHUB_ENV
+        #aqt install-tool windows desktop tools_ninja -O $O_DIR
+        #Ninja_BIN=$O_DIR/Tools/Ninja
+        #echo "Ninja_BIN=$Ninja_BIN" >>$GITHUB_ENV
     - name: install Qt
       run: |
         aqt list-qt windows desktop
@@ -59,8 +59,8 @@ jobs:
         echo "QML2_IMPORT_PATH=$QML2_IMPORT_PATH" >>$GITHUB_ENV
     - name: install MinGW
       run: |
-        aqt install-tool windows desktop tools_mingw1310 -O $O_DIR
-        MinGW_BIN=$O_DIR/Tools/mingw1310_64/bin
+        aqt install-tool windows desktop tools_llvm_mingw1706 -O $O_DIR
+        MinGW_BIN=$O_DIR/Tools/tools_llvm_mingw1706/bin
         echo "MinGW_BIN=$MinGW_BIN" >>$GITHUB_ENV
     - name: configure
       run: |
