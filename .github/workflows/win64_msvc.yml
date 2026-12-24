@@ -1,0 +1,31 @@
+name: win64_msvc
+
+on: [push]
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        qt-version: ['6.8.3']
+        qt-arch: [win64_llvm_mingw]
+        build-type: [Release]
+    steps:
+    - name: checkout
+      uses: actions/checkout@v7
+    - name: install Qt
+      uses: jurplel/install-qt-action@v4
+      with:
+          arch: win64_msvc2022_64
+          version: 6.8.3
+          modules: 'qtmultimedia'
+    - name: configure
+      run: |
+        BUILD_DIR=build
+        echo "BUILD_DIR=$BUILD_DIR" >>$GITHUB_ENV
+        cmake -DCMAKE_PREFIX_PATH=$Qt6_DIR -DCMAKE_BUILD_TYPE=${{ matrix.build-type }} -GNinja -B $BUILD_DIR -DUSE_DEPLOY=ON
+    - name: build
+      run: |
+        cmake --build $BUILD_DIR --target package
+        ls -la $BUILD_DIR
