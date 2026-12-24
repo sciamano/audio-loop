@@ -5,6 +5,8 @@ on: [push]
 jobs:
   windows:
     runs-on: windows-latest
+    env:
+      BUILD_DIR: build
     strategy:
       fail-fast: false
       matrix:
@@ -20,12 +22,13 @@ jobs:
           arch: win64_msvc2022_64
           version: 6.8.3
           modules: 'qtmultimedia'
+          cache: true
+    - name: build dir
+      run: mkdir build
     - name: configure
-      run: |
-        BUILD_DIR=build
-        echo "BUILD_DIR=$BUILD_DIR" >>$GITHUB_ENV
-        cmake -DCMAKE_PREFIX_PATH=$Qt6_DIR -DCMAKE_BUILD_TYPE=${{ matrix.build-type }} -GNinja -B $BUILD_DIR -DUSE_DEPLOY=ON
+      shell: bash
+      working-directory: build
+      run: cmake -DCMAKE_BUILD_TYPE=${{ matrix.build-type }} -DUSE_DEPLOY=ON ..
     - name: build
-      run: |
-        cmake --build $BUILD_DIR --target package
-        ls -la $BUILD_DIR
+      working-directory: build
+      run: cmake --build . --target package
